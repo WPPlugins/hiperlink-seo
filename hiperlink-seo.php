@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Hiperlink SEO
  * Description:       Technical SEO in modules you can turn on and off: titles, meta descriptions, robots, canonical links, sitemaps, Open Graph, schema, local business data and breadcrumbs with an import from Yoast SEO and Rank Math, bulk editing of titles, redirects and a 404 log, internal links and orphan pages, a broken link checker, hreflang for Polylang and IndexNow. No outside requests unless you turn on IndexNow or checks of links to other sites.
- * Version:           1.0.19
+ * Version:           1.0.20
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Hiperlink Digital

@@ -4,7 +4,7 @@ Tags: redirect, broken links, internal links, hreflang, 404
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.19
+Stable tag: 1.0.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -281,6 +281,9 @@ Polylang with the language in the address (example.com/en/) is supported. With a
 5. Internal links lists orphan pages that no other page links to.
 
 == Changelog ==
+
+= 1.0.20 =
+* Automatic redirects: a post moved out of Published (draft, pending, private, trash) gets no redirect, and saving it no longer leaves its old address for the next save in the same request; a redirect someone made for the old address is never replaced by an automatic one.
 
 = 1.0.19 =
 * Sitemap addresses come from WordPress (get_sitemap_url()), so they are right with plain permalinks too; the link checks find theme and plugin files where WP_CONTENT_DIR and WP_PLUGIN_DIR put them; a redirect source is sanitized by its own function.

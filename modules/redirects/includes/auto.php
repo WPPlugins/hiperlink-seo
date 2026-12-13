@@ -8,13 +8,20 @@ namespace Hiperlink\SEO\Redirects;
 
 defined( 'ABSPATH' ) || exit;
 
-/** Old addresses of a post and its published descendants, read before the update is saved. */
-function old_links( $links = null ) {
+/**
+ * Old addresses read before an update, per updated item ('p12', 't5'): ID => address of the item and its descendants.
+ * Reading takes them out, so an update that ends unpublished (or a save that never finishes) leaves nothing that a
+ * later update in the same request would turn into redirects.
+ */
+function old_links( $ref, $links = null ) {
     static $old = array();
     if ( is_array( $links ) ) {
-        $old = $links + $old;
+        $old[ $ref ] = $links;
+        return $links;
     }
-    return $old;
+    $found = $old[ $ref ] ?? array();
+    unset( $old[ $ref ] );
+    return $found;
 }
 
 function redirectable_post( $post ) {
@@ -26,13 +33,13 @@ function before_post_update( $post_id ) {
     if ( ! settings()['auto'] || ! redirectable_post( $post ) ) {
         return;
     }
-    $links = array( 'p' . $post_id => get_permalink( $post ) );
+    $links = array( (int) $post_id => get_permalink( $post ) );
     if ( is_post_type_hierarchical( $post->post_type ) ) {
         foreach ( descendants( $post->post_type, $post_id ) as $child ) {
-            $links[ 'p' . $child ] = get_permalink( $child );
+            $links[ (int) $child ] = get_permalink( $child );
         }
     }
-    old_links( $links );
+    old_links( 'p' . (int) $post_id, $links );
 }
 
 /** Published descendants of a page (at most 200), so moving a parent keeps the old addresses of its children. */
@@ -50,18 +57,22 @@ function descendants( $type, $id ) {
     return array_slice( $found, 0, 200 );
 }
 
+/**
+ * Only content that is still published gets a redirect: a post moved to draft, pending, private or trash has no
+ * public address to send visitors to (its link would be ?p=123, a 404 for them).
+ */
 function after_post_update( $post_id, $after ) {
-    $old = old_links();
-    if ( ! isset( $old[ 'p' . $post_id ] ) || ! redirectable_post( $after ) ) {
+    $old = old_links( 'p' . (int) $post_id );
+    if ( ! $old || ! redirectable_post( $after ) ) {
         return;
     }
-    foreach ( $old as $ref => $url ) {
-        if ( 'p' === $ref[0] && null !== $url ) {
-            // Children are read again: their address is built from the parent saved a moment ago.
-            add_auto( $url, get_permalink( (int) substr( $ref, 1 ) ) );
+    foreach ( $old as $id => $url ) {
+        // Children are read again: their address is built from the parent saved a moment ago.
+        $post = (int) $id === (int) $post_id ? $after : get_post( (int) $id );
+        if ( redirectable_post( $post ) ) {
+            add_auto( $url, get_permalink( $post ) );
         }
     }
-    old_links( array_fill_keys( array_keys( $old ), null ) );
 }
 
 function term_taxonomy_ok( $taxonomy ) {
@@ -80,34 +91,33 @@ function before_term_update( $term_id, $taxonomy ) {
     foreach ( $ids as $id ) {
         $link = get_term_link( $id, $taxonomy );
         if ( ! is_wp_error( $link ) ) {
-            $links[ 't' . $id ] = $link;
+            $links[ $id ] = $link;
         }
     }
-    old_links( $links );
+    old_links( 't' . (int) $term_id, $links );
 }
 
 function after_term_update( $term_id, $tt_id, $taxonomy ) {
-    $old = old_links();
-    if ( empty( $old[ 't' . $term_id ] ) ) {
+    $old = old_links( 't' . (int) $term_id );
+    if ( empty( $old[ (int) $term_id ] ) ) {
         return;
     }
     clean_term_cache( $term_id, $taxonomy );
-    foreach ( $old as $ref => $url ) {
-        if ( 't' !== $ref[0] || null === $url ) {
-            continue;
-        }
-        $id = (int) substr( $ref, 1 );
-        clean_term_cache( $id, $taxonomy );
-        $new = get_term_link( $id, $taxonomy );
+    foreach ( $old as $id => $url ) {
+        clean_term_cache( (int) $id, $taxonomy );
+        $new = get_term_link( (int) $id, $taxonomy );
         if ( ! is_wp_error( $new ) ) {
             add_auto( $url, $new );
         }
     }
-    old_links( array_fill_keys( array_keys( $old ), null ) );
 }
 
-/** A 301 from an old address to the new one, when they differ and both are on this site. */
+/**
+ * A 301 from an old address to the new one, when they differ and both are on this site. A rule someone made for the
+ * old address (by hand or by an import) is kept: it says where that address should go.
+ */
 function add_auto( $old_url, $new_url ) {
+    global $wpdb;
     if ( ! $old_url || ! $new_url ) {
         return;
     }
@@ -118,11 +128,19 @@ function add_auto( $old_url, $new_url ) {
     if ( '' === $old || '' === $new || '/' !== $new[0] || normalise( $old ) === normalise( strtok( $new, '?#' ) ) || '/' === normalise( $old ) ) {
         return;
     }
-    // Query-string addresses (?p=123, ?page_id=) are what WordPress itself already resolves.
-    if ( false !== strpos( (string) $old_url, '?' ) ) {
+    // Query-string addresses (?p=123, ?page_id=) are what WordPress itself already resolves, and not a public address.
+    if ( false !== strpos( (string) $old_url, '?' ) || false !== strpos( $new, '?' ) ) {
         return;
     }
-    save_rule( $old, $new, 301, false, 'auto', true );
+    install();
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table, once when an address changes.
+    $kept = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE source_key = %s AND regex = 0 AND query_mode <> %s AND origin <> %s', rules_table(), path_key( $old ), 'exact', 'auto' ) );
+    if ( $kept > 0 ) {
+        return;
+    }
+    // The new address is live content now: an automatic rule from it goes, a hand-made one stays and is reported.
+    content_live( $new_url );
+    save_rule( $old, $new, 301, false, 'auto' );
 }
 
 /**
