@@ -1,0 +1,8 @@
+/* Hiperlink SEO, Settings > SEO only: what the shared hl-admin look does not have. */
+.hl-admin .hl-more-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 12px 0 16px;
+}

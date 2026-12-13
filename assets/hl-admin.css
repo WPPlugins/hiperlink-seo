@@ -1,0 +1,85 @@
+/* hl-admin 1.0.1: copy of javni-dodaci/brand/admin-ui/hl-admin.css, made by sync.mjs. Do not edit. */
+/* Shared look of Hiperlink plugins' settings pages: WordPress's own font, sizes and buttons, the accent colour of the
+   user's admin colour scheme, and three elements of our own (header, status card, modules with switches). Margins are
+   logical (inline-start/end), so right-to-left admin languages get the mirror image. */
+.hl-admin{--hl-accent:var(--wp-admin-theme-color,#3858e9);--hl-border:#dcdcde;--hl-muted:#50575e;--hl-s1:4px;--hl-s2:8px;--hl-s3:12px;--hl-s4:16px;--hl-s5:24px;--hl-s6:32px;max-width:1100px}
+.hl-admin .hl-header{display:flex;align-items:center;flex-wrap:wrap;gap:var(--hl-s2) var(--hl-s3);margin:var(--hl-s2) 0 var(--hl-s4)}
+.hl-admin .hl-header .hl-logo{flex:none;width:28px;height:28px}
+.hl-admin .hl-header h1{display:flex;align-items:center;gap:var(--hl-s3);margin:0;padding:0;font-size:23px;font-weight:400;line-height:1.3}
+.hl-admin .hl-version{font-size:12px;color:var(--hl-muted);font-weight:400}
+.hl-admin .hl-header-links{display:flex;gap:var(--hl-s4);margin-inline-start:auto;font-size:13px}
+.hl-admin .hl-header-links a{text-decoration:none}
+.hl-admin .hl-header-links a:hover,.hl-admin .hl-header-links a:focus{text-decoration:underline}
+.hl-admin .hl-card{background:#fff;border:1px solid var(--hl-border);border-radius:4px;margin:0 0 var(--hl-s5)}
+.hl-admin .hl-card-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--hl-s2) var(--hl-s4);padding:var(--hl-s3) var(--hl-s4);border-bottom:1px solid var(--hl-border)}
+.hl-admin .hl-card-head h2{margin:0;font-size:14px;font-weight:600;line-height:1.5}
+.hl-admin .hl-card-note{margin:0;color:var(--hl-muted)}
+.hl-admin .hl-card-body{padding:var(--hl-s3) var(--hl-s4)}
+.hl-admin .hl-card-body>:first-child{margin-top:0}
+.hl-admin .hl-card-body>:last-child{margin-bottom:0}
+.hl-admin .hl-card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--hl-s3);padding:var(--hl-s3) var(--hl-s4);border-top:1px solid var(--hl-border);background:#f6f7f7;border-radius:0 0 4px 4px}
+.hl-admin .hl-card-foot p{margin:0;color:var(--hl-muted)}
+.hl-admin details.hl-card>summary{padding:var(--hl-s3) var(--hl-s4);cursor:pointer;font-size:14px;font-weight:600}
+.hl-admin details.hl-card>summary .hl-badge{margin-inline-start:var(--hl-s2);vertical-align:middle}
+.hl-admin details.hl-card[open]>summary{border-bottom:1px solid var(--hl-border)}
+.hl-admin details.hl-card>summary:focus-visible{outline:2px solid var(--hl-accent);outline-offset:-2px}
+.hl-admin .hl-status{display:flex;flex-wrap:wrap;align-items:center;gap:var(--hl-s4) var(--hl-s5);padding:var(--hl-s5)}
+.hl-admin .hl-status-main{flex:1 1 320px;min-width:0}
+.hl-admin .hl-status-title{margin:0 0 var(--hl-s1);font-size:16px;font-weight:600;line-height:1.4}
+.hl-admin .hl-status-text{margin:0 0 var(--hl-s3);color:var(--hl-muted)}
+.hl-admin .hl-status-actions{display:flex;flex-wrap:wrap;gap:var(--hl-s2)}
+.hl-admin .hl-status-actions form{margin:0}
+.hl-admin .hl-status--compact{gap:var(--hl-s3) var(--hl-s4);padding:0;border:0;margin:0}
+.hl-admin .hl-status--compact .hl-ring{width:64px;height:64px}
+.hl-admin .hl-status--compact .hl-status-main{flex-basis:200px}
+.hl-admin .hl-status--compact .hl-status-title{font-size:14px}
+.hl-admin .hl-badges{display:flex;flex-wrap:wrap;gap:var(--hl-s2);margin:0;padding:0;list-style:none}
+.hl-admin .hl-badges li{margin:0}
+.hl-admin .hl-ring{flex:none;width:88px;height:88px}
+.hl-admin .hl-ring circle{fill:none;stroke-width:3.2}
+.hl-admin .hl-ring .hl-ring-track{stroke:#f0f0f1}
+.hl-admin .hl-ring .hl-ring-value{stroke-linecap:butt}
+.hl-admin .hl-ring text{font-size:10px;fill:#1d2327;text-anchor:middle;dominant-baseline:central}
+.hl-admin .hl-ring--ok .hl-ring-value{stroke:#007017}
+.hl-admin .hl-ring--review .hl-ring-value{stroke:#8a5a00}
+.hl-admin .hl-ring--error .hl-ring-value{stroke:#b32d2e}
+.hl-admin .hl-ring--neutral .hl-ring-value{stroke:#8c8f94}
+.hl-admin .hl-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:10px;font-size:12px;line-height:18px;font-weight:500;white-space:nowrap}
+.hl-admin .hl-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.hl-admin .hl-badge--ok{color:#007017;background:#edfaef}
+.hl-admin .hl-badge--review{color:#8a5a00;background:#fcf9e8}
+.hl-admin .hl-badge--error{color:#b32d2e;background:#fcf0f1}
+.hl-admin .hl-badge--neutral{color:#50575e;background:#f0f0f1}
+.hl-admin .hl-rows{margin:0;padding:0;list-style:none}
+.hl-admin .hl-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"main badge switch";align-items:center;gap:var(--hl-s2) var(--hl-s4);margin:0;padding:var(--hl-s3) var(--hl-s4);border-bottom:1px solid #f0f0f1}
+.hl-admin .hl-rows .hl-row:last-child{border-bottom:0}
+.hl-admin .hl-row-main{grid-area:main;min-width:0}
+.hl-admin .hl-row-badge{grid-area:badge}
+.hl-admin .hl-row .hl-switch,.hl-admin .hl-row-needs{grid-area:switch}
+.hl-admin .hl-row-name{display:block;margin:0 0 2px;font-size:14px;font-weight:600;color:#1d2327}
+.hl-admin label.hl-row-name{cursor:pointer}
+.hl-admin .hl-row-desc{margin:0;color:var(--hl-muted)}
+.hl-admin .hl-row-desc a{margin-inline-start:var(--hl-s1)}
+.hl-admin .hl-switch{-webkit-appearance:none;appearance:none;flex:none;width:36px;height:20px;margin:0;padding:0;border:1px solid #8c8f94;border-radius:10px;background:radial-gradient(circle at 9px 50%,#fff 0,#fff 6px,transparent 6.5px) #8c8f94;box-shadow:none;cursor:pointer;transition:background-color .15s,border-color .15s}
+.hl-admin .hl-switch:checked{border-color:var(--hl-accent);background:radial-gradient(circle at 25px 50%,#fff 0,#fff 6px,transparent 6.5px) var(--hl-accent)}
+.rtl .hl-admin .hl-switch{background:radial-gradient(circle at 25px 50%,#fff 0,#fff 6px,transparent 6.5px) #8c8f94}
+.rtl .hl-admin .hl-switch:checked{background:radial-gradient(circle at 9px 50%,#fff 0,#fff 6px,transparent 6.5px) var(--hl-accent)}
+.hl-admin .hl-switch:checked::before{content:none}
+.hl-admin .hl-switch:focus{box-shadow:none;outline:0}
+.hl-admin .hl-switch:focus-visible{outline:2px solid var(--hl-accent);outline-offset:2px}
+.hl-admin .hl-switch:disabled{opacity:.5;cursor:not-allowed}
+.hl-admin .hl-advanced{border-top:1px solid var(--hl-border)}
+.hl-admin .hl-advanced>summary{padding:var(--hl-s3) var(--hl-s4);cursor:pointer;font-weight:600}
+.hl-admin .hl-advanced>summary span{margin-inline-start:var(--hl-s2);font-weight:400;color:var(--hl-muted)}
+.hl-admin .hl-advanced>summary:focus-visible{outline:2px solid var(--hl-accent);outline-offset:-2px}
+.hl-admin .hl-advanced .hl-rows{border-top:1px solid #f0f0f1}
+@media (max-width:782px){
+.hl-admin .hl-header-links{flex-basis:100%;margin-inline-start:0}
+.hl-admin .hl-status{padding:var(--hl-s4)}
+.hl-admin .hl-status--compact{padding:0}
+.hl-admin .hl-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main switch" "badge .";align-items:start}
+.hl-admin .hl-row-badge{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){.hl-admin .hl-switch{transition:none}}
+/* Windows High Contrast and other forced colours drop gradients, which would hide the knob: the system checkbox instead. */
+@media (forced-colors:active){.hl-admin .hl-switch,.hl-admin .hl-switch:checked{-webkit-appearance:auto;appearance:auto;width:auto;height:auto;border-radius:0;background:none}}
